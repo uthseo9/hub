@@ -366,7 +366,19 @@ header{
 .ptop{display:flex;align-items:center;justify-content:space-between}
 .pnum{font-size:14px;font-weight:800;letter-spacing:.08em;color:#8394A3}
 .ptag{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
+.pbadges{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px}
 
+.pstat{font-size:13px;font-weight:700;padding:6px
+  12px;border-radius:999px;line-height:inherit;white-space:nowrap}
+
+.pstat.is-open{background:#FFFFFF;color:#0F2E4A;box-
+  shadow:inset 0 0 0 1.5px #0F2E4A}
+.pstat.is-closed{background:#EEE1F4;color:#7A8896}
+
+.pcard.closed .picon{opacity:.6;filter:grayscale(.5)}
+.pcard.closed .pbtn{background:#FFFFFF;color:#5F6F7D;box-shadow:inset 0 0 0 1px #CBD6DE}
+.pcard.closed .pbtn:hover{background:#F3F6F8;color:#3F4F5E}
+  
 .t-job{background:#E6F0F8;color:#164C7E}       /* 일자리·창업 (블루) */
 .t-home{background:#E3F0E9;color:#245740}      /* 주거·생활 (그린) */
 .t-edu{background:#FEF3D6;color:#8A5A00}       /* 교육·복지 (앰버/골드) */
@@ -444,6 +456,9 @@ header{
     max-height:165px;
   }
 
+@media (max-width:360px){
+  .ptag,.pstat{font-size:12px;padding:5px 10px}
+   
   /* 모바일: 천마니 원주율 애니 */
   .orbit--left{width:150px;left:-46px;top:-46px}
   .orbit--right{display:none}
@@ -539,7 +554,16 @@ header{
 
       <!-- SECTION 01: 일자리·창업 -->
       <article class="pcard" id="policy-01">
-        <div class="ptop"><span class="pnum">01</span><span class="ptag t-job">일자리·창업</span></div>
+        <!-- 신청가능일경우 article class="pcard" 로 변경 -->
+        <!-- 마감일경우 article class="pcard closed" 로 변경 -->
+        <div class="ptop"><span class="pnum">01</span>
+          <span class="pbadges">
+          <span class="ptag t-job">일자리·창업</span>
+        <span class="pstat is-open">신청가능</span>
+          <!-- 신청가능일경우 span class="pstat is-open" 신청가능으로 변경 -->
+          <!-- 마감일경우 span class="pstat is-closed" 마감으로 변경 -->            
+          </span>
+        </div>
         <div class="pbody">
           <div class="picon i-job">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -563,7 +587,12 @@ header{
 
       <!-- SECTION 02: 일자리·창업 -->
       <article class="pcard" id="policy-02">
-        <div class="ptop"><span class="pnum">02</span><span class="ptag t-job">일자리·창업</span></div>
+        <div class="ptop"><span class="pnum">02</span>
+        <span class="pbadges">
+        <span class="ptag t-job">일자리·창업</span>
+        <span class="pstat is-open">신청가능</span>
+        </span>
+        </div>
         <div class="pbody">
           <div class="picon i-job">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -586,8 +615,13 @@ header{
       </article>
 
       <!-- SECTION 03: 일자리·창업 -->
-      <article class="pcard" id="policy-03">
-        <div class="ptop"><span class="pnum">03</span><span class="ptag t-job">일자리·창업</span></div>
+      <article class="pcard closed" id="policy-03">
+        <div class="ptop"><span class="pnum">03</span>
+        <span class="pbadges">
+        <span class="ptag t-job">일자리·창업</span>
+        <span class="pstat is-closed">마감</span>
+        </span>
+        </div>
         <div class="pbody">
           <div class="picon i-job">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -610,8 +644,13 @@ header{
       </article>
 
       <!-- SECTION 04: 주거·생활 -->
-      <article class="pcard" id="policy-04">
-        <div class="ptop"><span class="pnum">04</span><span class="ptag t-home">주거·생활</span></div>
+      <article class="pcard closed" id="policy-04">
+        <div class="ptop"><span class="pnum">04</span>
+        <span class="pbadges">
+        <span class="ptag t-home">주거·생활</span>
+        <span class="pstat is-closed">마감</span>
+        </span>
+        </div>
         <div class="pbody">
           <div class="picon i-home">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -635,8 +674,13 @@ header{
       </article>
 
       <!-- SECTION 05: 주거·생활 -->
-      <article class="pcard" id="policy-05">
-        <div class="ptop"><span class="pnum">05</span><span class="ptag t-home">주거·생활</span></div>
+      <article class="pcard closed" id="policy-05">
+        <div class="ptop"><span class="pnum">05</span>
+        <span class="pbadges">
+        <span class="ptag t-home">주거·생활</span>
+        <span class="pstat is-closed">마감</span>
+        </span>
+        </div>
         <div class="pbody">
           <div class="picon i-home">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -660,8 +704,13 @@ header{
       </article>
 
       <!-- SECTION 06: 교육·복지 -->
-      <article class="pcard" id="policy-06">
-        <div class="ptop"><span class="pnum">06</span><span class="ptag t-edu">교육·복지</span></div>
+      <article class="pcard closed" id="policy-06">
+        <div class="ptop"><span class="pnum">06</span>
+        <span class="pbadges">
+        <span class="ptag t-edu">교육·복지</span>
+        <span class="pstat is-closed">마감</span>
+        </span>
+        </div>
         <div class="pbody">
           <div class="picon i-edu">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -684,7 +733,12 @@ header{
 
       <!-- SECTION 07: 문화·여가 -->
       <article class="pcard" id="policy-07">
-        <div class="ptop"><span class="pnum">07</span><span class="ptag t-culture">문화·여가</span></div>
+        <div class="ptop"><span class="pnum">07</span>
+        <span class="pbadges">
+        <span class="ptag t-culture">문화·여가</span>
+        <span class="pstat is-open">신청가능</span>
+        </span>
+        </div>
         <div class="pbody">
           <div class="picon i-culture">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -735,8 +789,13 @@ header{
       </article>
 
       <!-- SECTION 09: 사회·참여 -->
-      <article class="pcard" id="policy-09">
-        <div class="ptop"><span class="pnum">09</span><span class="ptag t-join">사회·참여</span></div>
+      <article class="pcard closed" id="policy-09">
+        <div class="ptop"><span class="pnum">09</span>
+        <span class="pbadges">
+        <span class="ptag t-join">사회·참여</span>
+        <span class="pstat is-closed">마감</span>
+        </span>
+        </div>
         <div class="pbody">
           <div class="picon i-join">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -764,7 +823,12 @@ header{
 
       <!-- SECTION 10: 일자리·창업 -->
       <article class="pcard" id="policy-10">
-        <div class="ptop"><span class="pnum">10</span><span class="ptag t-job">일자리·창업</span></div>
+        <div class="ptop"><span class="pnum">10</span>
+        <span class="pbadges">
+        <span class="ptag t-job">일자리·창업</span>
+        <span class="pstat is-open">신청가능</span>
+        </span>
+        </div>
         <div class="pbody">
           <div class="picon i-job">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M2 6V3.5A1.5 1.5 0 0 1 3.5 2h17A1.5 1.5 0 0 1 22 3.5V6a2.5 2 0 0 1-5 0a2.5 2 0 0 1-5 0a2.5 2 0 0 1-5 0a2.5 2 0 0 1-5 0z"></path> <path d="M7 2v4M12 2v4M17 2v4"></path> <path d="M3.5 8V12.5M20.5 8V12.5"></path> <path d="M7 12.5v-2.5h2.5v2.5M12 12.5v-2.5h5v2.5"></path> <rect x="1.5" y="12.5" width="21" height="3" rx=".8"></rect> <path d="M3.5 15.5V21a1 1 0 0 0 1 1h15a1 1 0 0 0 1-1v-5.5M8.5 15.5v3h7v-3"></path> </svg>
@@ -784,8 +848,13 @@ header{
       </article>
 
       <!-- SECTION 11: 교육·복지 -->
-      <article class="pcard" id="policy-11">
-        <div class="ptop"><span class="pnum">11</span><span class="ptag t-edu">교육·복지</span></div>
+      <article class="pcard closed" id="policy-11">
+        <div class="ptop"><span class="pnum">11</span>
+        <span class="pbadges">
+        <span class="ptag t-edu">교육·복지</span>
+        <span class="pstat is-closed">마감</span>
+        </span>
+        </div>
         <div class="pbody">
           <div class="picon i-edu"> <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <rect x="7.5" y="2" width="15" height="9.5" rx="1.5" fill="#FFFFFF"></rect> <path d="M10.5 4.8h3M10.5 7.8h8.5"></path> <path d="M6.2 12L14 6"></path> <circle cx="3.5" cy="8.6" r="1.4"></circle> <circle cx="8" cy="16.9" r="1.3"></circle> <circle cx="14" cy="16.9" r="1.3"></circle> <circle cx="20" cy="16.9" r="1.3"></circle> <path d="M1 14.5V13a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1.5"></path> <path d="M5.5 22.5v-1.2a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1.2"></path> <path d="M11.5 22.5v-1.2a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1.2"></path> <path d="M17.5 22.5v-1.2a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1.2"></path> </svg> </div>
           <div>
